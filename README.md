@@ -184,6 +184,17 @@ Firebase is pre-configured in this project. To use your own Firebase project:
 
 ## 🚢 Deployment
 
+### Deploy to Render (Recommended)
+
+```bash
+# Push your code to GitHub
+git push
+
+# Follow the guide in RENDER_DEPLOYMENT.md
+```
+
+See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for detailed instructions.
+
 ### Deploy to Firebase Hosting
 
 ```bash
@@ -208,6 +219,8 @@ npm install -g vercel
 # Deploy
 vercel
 ```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel-specific instructions.
 
 ### Deploy to Netlify
 
