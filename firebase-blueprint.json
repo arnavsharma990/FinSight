@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Analysis": {
+      "title": "Analysis",
+      "description": "A financial analysis record",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who created the analysis"
+        },
+        "analysis": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "The array of analysis results"
+        },
+        "projections": {
+          "type": "string",
+          "description": "The AI projections string"
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "The time the analysis was created"
+        }
+      },
+      "required": ["userId", "analysis", "projections", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/Analysis" },
+      "description": "Stores user financial analyses"
+    }
+  }
+}

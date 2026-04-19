@@ -1,0 +1,5 @@
+{
+  "name": "FinSight - Balance Sheet Analyzer",
+  "description": "Analyze balance sheets and P&L statements using AI to extract standardized ratios and projections.",
+  "requestFramePermissions": []
+}

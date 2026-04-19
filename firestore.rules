@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: analyses
+    // Document ID: auto-generated
+    // Fields:
+    //   - userId: string (required, immutable) - The ID of the user who created the analysis
+    //   - analysis: list (required) - The array of analysis results
+    //   - projections: string (required) - The AI projections string
+    //   - createdAt: timestamp (required, immutable) - The time the analysis was created
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+    
+    function isValidAnalysis(data) {
+      return hasRequiredFields(['userId', 'analysis', 'projections', 'createdAt']) &&
+             hasOnlyAllowedFields(['userId', 'analysis', 'projections', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() < 128 &&
+             data.analysis is list && data.analysis.size() <= 100 &&
+             data.projections is string && data.projections.size() <= 10000 &&
+             data.createdAt is timestamp;
+    }
+
+    match /analyses/{analysisId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isAuthenticated() && 
+                    isValidAnalysis(request.resource.data) && 
+                    request.resource.data.userId == request.auth.uid;
+                    
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid &&
+                    isValidAnalysis(request.resource.data) && 
+                    request.resource.data.userId == resource.data.userId &&
+                    request.resource.data.createdAt == resource.data.createdAt;
+                    
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+  }
+}
