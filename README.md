@@ -71,12 +71,35 @@ APP_URL="http://localhost:3000"
 VITE_RAPIDAPI_KEY=""
 ```
 
-4. **Run the development server:**
+4. **Configure Firebase:**
+
+Copy the example Firebase config and add your credentials:
+
+```bash
+cp firebase-applet-config.example.json firebase-applet-config.json
+```
+
+Then edit `firebase-applet-config.json` with your Firebase project credentials:
+
+```json
+{
+  "projectId": "your-project-id",
+  "appId": "your-app-id",
+  "apiKey": "your-firebase-api-key",
+  "authDomain": "your-project-id.firebaseapp.com",
+  "firestoreDatabaseId": "your-firestore-database-id",
+  "storageBucket": "your-project-id.firebasestorage.app",
+  "messagingSenderId": "your-messaging-sender-id",
+  "measurementId": ""
+}
+```
+
+5. **Run the development server:**
 ```bash
 npm run dev
 ```
 
-5. **Open your browser:**
+6. **Open your browser:**
 Navigate to `http://localhost:3000`
 
 ---
@@ -148,12 +171,14 @@ FinSight/
 
 ### 3. Firebase (Already Configured)
 
-Firebase is pre-configured in this project. If you want to use your own Firebase project:
+Firebase is pre-configured in this project. To use your own Firebase project:
 
 1. Create a project at [Firebase Console](https://console.firebase.google.com/)
 2. Enable Authentication (Google provider)
 3. Create a Firestore database
-4. Update `firebase-applet-config.json` with your credentials
+4. Copy `firebase-applet-config.example.json` to `firebase-applet-config.json`
+5. Update `firebase-applet-config.json` with your Firebase credentials
+6. Update `.firebaserc` with your project ID
 
 ---
 
