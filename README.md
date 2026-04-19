@@ -238,9 +238,12 @@ netlify deploy --prod --dir=dist
 ## 🔒 Security
 
 - Environment variables are excluded from version control
+- Firebase configuration files are excluded from git (use example files)
 - Firebase security rules are configured in `firestore.rules`
 - Authentication is handled securely via Firebase Auth
 - API keys are never exposed to the client (except Vite-prefixed ones)
+
+**Important:** Never commit `firebase-applet-config.json` or `.env.local` files to version control.
 
 ---
 
