@@ -14,19 +14,38 @@ Visit: https://dashboard.render.com/
 
 ### Step 3: Add Environment Variables
 
-Click "Advanced" and add these variables:
+⚠️ **CRITICAL:** You MUST add these environment variables or the app won't work!
+
+Click "Advanced" and add these variables ONE BY ONE:
+
+**Required Variables:**
 
 ```
-GEMINI_API_KEY=your_gemini_api_key
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_APP_ID=your_app_id
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
-VITE_FIREBASE_STORAGE_BUCKET=your_project_id.firebasestorage.app
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-VITE_FIREBASE_FIRESTORE_DATABASE_ID=your_database_id
-VITE_RAPIDAPI_KEY=your_rapidapi_key (optional)
+VITE_FIREBASE_PROJECT_ID = your_project_id
+VITE_FIREBASE_APP_ID = your_app_id
+VITE_FIREBASE_API_KEY = your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN = your_project_id.firebaseapp.com
+VITE_FIREBASE_STORAGE_BUCKET = your_project_id.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID = your_sender_id
+VITE_FIREBASE_FIRESTORE_DATABASE_ID = your_database_id
+GEMINI_API_KEY = your_gemini_api_key
 ```
+
+**Optional:**
+```
+VITE_RAPIDAPI_KEY = your_rapidapi_key
+```
+
+**How to get these values:**
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Select your project → Settings (gear icon) → Project settings
+3. Scroll to "Your apps" section
+4. Copy each value to Render
+
+**Important:** 
+- Don't add quotes around values
+- Variable names are case-sensitive
+- Must start with `VITE_` (except GEMINI_API_KEY)
 
 ### Step 4: Deploy
 Click "Create Static Site" and wait 2-5 minutes.
@@ -67,4 +86,8 @@ Copy your values here before deployment:
 
 ## ❓ Need More Help?
 
-See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for detailed instructions.
+**Getting "API Key must be set" error?**  
+See [RENDER_TROUBLESHOOTING.md](RENDER_TROUBLESHOOTING.md) for detailed troubleshooting.
+
+**Need detailed instructions?**  
+See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for complete guide.
