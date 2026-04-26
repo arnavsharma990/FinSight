@@ -48,7 +48,7 @@ export default function LandingPage({ onGetStarted, onViewChange }: LandingPageP
                 onClick={onGetStarted} 
                 className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/25 flex items-center gap-2"
               >
-                Open Account
+                Launch
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button className="text-foreground font-semibold text-sm hover:bg-muted px-8 py-3.5 rounded-full transition-colors">
@@ -96,17 +96,20 @@ export default function LandingPage({ onGetStarted, onViewChange }: LandingPageP
             <div className="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
               <MapPin className="w-7 h-7 text-secondary" />
             </div>
-            <h3 className="text-2xl font-bold mb-3 font-heading">Branch Locator</h3>
+            <h3 className="text-2xl font-bold mb-3 font-heading">Location Viewer</h3>
             <p className="text-muted-foreground mb-8 leading-relaxed flex-1">
-              Find nearby branches and ATMs with real-time status and operating hours.
+              View and explore locations using latitude and longitude coordinates on an interactive map.
             </p>
             
             {/* Visual Element */}
             <div className="mb-8 p-4 bg-muted/30 rounded-2xl border border-border/50 relative overflow-hidden h-36 flex items-center justify-center">
               <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-secondary to-transparent"></div>
-              <div className="relative z-10 flex items-center gap-3 bg-background/90 backdrop-blur-md px-5 py-3 rounded-full border shadow-sm">
-                <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-sm font-semibold">3 Branches Nearby</span>
+              <div className="relative z-10 flex flex-col items-center gap-2 bg-background/90 backdrop-blur-md px-5 py-3 rounded-xl border shadow-sm">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-secondary" />
+                  <span className="text-xs font-mono text-muted-foreground">28.6139° N, 77.2090° E</span>
+                </div>
+                <div className="w-2.5 h-2.5 bg-secondary rounded-full animate-pulse"></div>
               </div>
             </div>
 
@@ -114,7 +117,7 @@ export default function LandingPage({ onGetStarted, onViewChange }: LandingPageP
               onClick={() => onViewChange ? onViewChange('map') : onGetStarted()} 
               className="w-full bg-foreground text-background hover:bg-secondary hover:text-secondary-foreground py-3.5 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Find Branches
+              View Map
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

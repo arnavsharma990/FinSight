@@ -3,6 +3,7 @@ import { Search, Building2, MapPin, Calendar, FileText, AlertCircle, CheckCircle
 import { motion } from 'motion/react';
 import { GoogleGenAI, Type } from '@google/genai';
 import { useAuth } from '../contexts/AuthContext';
+import { GEMINI_CONFIG } from '../config/gemini';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -58,7 +59,7 @@ export default function GstSearch() {
       If the GSTIN is invalid or no data can be found, return "Not Found" for the legalName.`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: GEMINI_CONFIG.GST_SEARCH_MODEL,
         contents: prompt,
         config: {
           tools: [{ googleSearch: {} }],

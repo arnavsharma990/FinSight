@@ -3,6 +3,7 @@ import { Upload, FileImage, FileText, FileSpreadsheet, Loader2, AlertCircle, Tre
 import { GoogleGenAI, Type } from '@google/genai';
 import { motion, AnimatePresence } from 'motion/react';
 import * as XLSX from 'xlsx';
+import { GEMINI_CONFIG } from '../config/gemini';
 import { useAuth } from '../contexts/AuthContext';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -219,7 +220,7 @@ export default function Analyzer() {
       `;
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.1-pro-preview',
+        model: GEMINI_CONFIG.ANALYSIS_MODEL,
         contents: prompt
       });
 
@@ -299,7 +300,18 @@ export default function Analyzer() {
         If a specific category is missing, assume it is 0.
         
         CRITICAL INSTRUCTION FOR PROJECTIONS:
-        If data for multiple years is provided (e.g., 2023 and 2024), you MUST calculate a projected set of line items for the next year (e.g., 2025) using linear trend extrapolation. 
+        If data for multiple years is provided (e.g., 2023 and 2024), you MUST calculate projected values for the next year using this EXACT formula:
+        
+        **Projected Value = Current Value × (1 + Growth Rate)**
+        
+        Where Growth Rate = ((Current Value - Previous Value) / Previous Value) × 100
+        
+        For example:
+        - If Revenue 2023 = 1000 and Revenue 2024 = 1200
+        - Growth Rate = ((1200 - 1000) / 1000) × 100 = 20%
+        - Projected Revenue 2025 = 1200 × (1 + 0.20) = 1440
+        
+        Apply this formula to ALL financial line items to calculate the projected year.
         Add this projected year as an additional object in the \`extractedData\` array, with the \`year\` field labeled as '[Next Year] (Projected)'. 
         If only one year of data is provided, do NOT add a projected year to the array.
 
@@ -307,7 +319,7 @@ export default function Analyzer() {
       `;
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.1-pro-preview',
+        model: GEMINI_CONFIG.CHAT_MODEL,
         contents: [
           ...parts,
           { text: prompt }
