@@ -278,15 +278,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 👨‍💻 Author
-
-**Abhishek**
-
-- GitHub: [@Abhishek-2808](https://github.com/Abhishek-2808)
-- Project Link: [https://github.com/Abhishek-2808/FinSight](https://github.com/Abhishek-2808/FinSight)
-
----
-
 ## 🙏 Acknowledgments
 
 - [Google Gemini AI](https://ai.google.dev/) for AI capabilities
